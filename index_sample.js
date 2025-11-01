@@ -1,6 +1,27 @@
 import express from "express";
+import { paymentMiddleware } from "x402-express";
 
 const app = express();
+
+// Configure the payment middleware
+app.use(
+  paymentMiddleware("0x961aea560d4c38b08d9300d8219062fe853c8315", {
+    "/premium": {
+      price: "$0.10",
+      network: "base-sepolia",
+      config: {
+        description: "Premium content ($0.10)",
+      },
+    },
+    "/super-premium": {
+      price: "$0.20",
+      network: "base-sepolia",
+      config: {
+        description: "Super Premium content ($0.20)",
+      },
+    },
+  })
+);
 
 // Free route (no payment required)
 app.get("/", (req, res) => {
